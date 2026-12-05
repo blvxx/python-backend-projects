@@ -2,7 +2,7 @@
 
 A retrieval-grounded LLM workflow for first-pass L2 support triage. It retrieves relevant internal runbook snippets, asks an LLM to produce a strict structured diagnosis, validates source references, removes state-changing suggestions and hands the result to a human for approval.
 
-**This is an independently developed portfolio case.** The data and incidents are synthetic. The code is designed for a real OpenAI API connection, but no live API evaluation is claimed until run with an API key and model access.
+**This is an independently developed engineering prototype.** The data and incidents are synthetic. The code is designed for a real OpenAI API connection, but no live API evaluation is claimed until run with an API key and model access. The [Python Backend Systems case study](https://blvxx.github.io/portfolio/case-studies.html#backend) explains the retrieval, source validation and human-review boundaries.
 
 ## Workflow
 

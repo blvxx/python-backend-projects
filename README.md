@@ -1,15 +1,15 @@
 # Python Backend Projects — FastAPI, Integrations & Automation
 
-<!-- PROFILE_CARD_START -->
-<!-- Approved original 400x400 visual card. Add at assets/profile-card.webp without cropping or resizing. -->
-<!-- PROFILE_CARD_END -->
-
 > **Portfolio navigation:** the single employer-facing entry point is the [career portfolio](https://blvxx.github.io/portfolio/). This repository is a technical project library for Python, backend APIs, integrations and automation.
 
 
 **Python Developer · Backend Developer · API Integrations · Automation**
 
 This repository contains independently developed Python backend tools and integrations, focused on REST APIs, asynchronous workflows, data persistence, automation, reliability and testable service behavior.
+
+<!-- PROFILE_CARD_START -->
+<!-- Approved original 400x400 visual card. Add at assets/profile-card.webp without cropping or resizing. -->
+<!-- PROFILE_CARD_END -->
 
 > **Supporting product-analysis case:** the [SME AI Business Assistant — Business Analysis Case Study](./ai-business-assistant-product) contains a complete set of product-analysis artefacts alongside the deterministic FastAPI prototype. It contains the business context, BRD/FRD, AS-IS / TO-BE flows, user stories, acceptance criteria, AI safety policy, requirements traceability, evaluation plan, backlog and API contract. The companion FastAPI demo uses deterministic routing and synthetic invoice data.
 

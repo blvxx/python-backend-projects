@@ -4,7 +4,7 @@ A Telegram bot MVP for small businesses to collect structured enquiries and rout
 
 **Demo status:** the former Dada Cloud single-worker demo is retired and is not presented as a live service. The current PostgreSQL/Redis/webhook profile is validated in CI but has not been deployed to a public host.
 
-This portfolio project demonstrates a lead-capture workflow with consent, validation, shared PostgreSQL persistence, Redis-backed conversation state and a durable administrator-notification outbox. SQLite remains available as a local, single-instance fallback.
+This independent engineering project demonstrates a lead-capture workflow with consent, validation, shared PostgreSQL persistence, Redis-backed conversation state and a durable administrator-notification outbox. See the [Python Backend Systems case study](https://blvxx.github.io/portfolio/case-studies.html#backend) for architecture and current boundaries. SQLite remains available as a local, single-instance fallback.
 
 ## What it does
 

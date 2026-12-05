@@ -5,7 +5,7 @@
 
 **Python · Backend APIs · Integrations · Automation**
 
-This repository contains independently developed Python backend tools and integrations, focused on REST APIs, asynchronous workflows, data persistence, automation, reliability and testable service behavior.
+This repository contains independently developed Python backend tools and integrations, focused on REST APIs, asynchronous workflows, data persistence, automation, reliability and testable service behavior. The [Python Backend Systems case study](https://blvxx.github.io/portfolio/case-studies.html#backend) connects the Telegram Assistant and AI Support Triage prototypes with their implementation and verification boundaries.
 
 <!-- PROFILE_CARD_START -->
 <!-- Approved original 400x400 visual card. Add at assets/profile-card.webp without cropping or resizing. -->

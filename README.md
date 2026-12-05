@@ -1,5 +1,9 @@
 # Python Backend Projects — FastAPI, Integrations & Automation
 
+<!-- PROFILE_CARD_START -->
+<!-- Shared personal card will be added after the final image is supplied. Planned path: assets/profile-card.png -->
+<!-- PROFILE_CARD_END -->
+
 > **Portfolio navigation:** the single employer-facing entry point is the [career portfolio](https://blvxx.github.io/portfolio/). This repository is a technical project library for Python, backend APIs, integrations and automation.
 
 

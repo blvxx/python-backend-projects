@@ -1,6 +1,6 @@
 # SME AI Business Assistant — Business Analysis Case Study
 
-[![AI Business Assistant CI](https://github.com/blvxx/python-backend-portfolio/actions/workflows/ai-business-assistant.yml/badge.svg)](https://github.com/blvxx/python-backend-portfolio/actions/workflows/ai-business-assistant.yml)
+[![AI Business Assistant CI](https://github.com/blvxx/python-backend-projects/actions/workflows/ai-business-assistant.yml/badge.svg)](https://github.com/blvxx/python-backend-projects/actions/workflows/ai-business-assistant.yml)
 
 > Independent portfolio case study. The business, stakeholders, requirements, data and examples are fictional/synthetic. This is not a bank implementation or paid client delivery.
 
@@ -84,7 +84,7 @@ The demo data is synthetic. Tenant IDs are demo identifiers, not real organisati
 
 - [AI Support Triage Agent](../ai-support-triage-agent/) — separate LLM-assisted support prototype with retrieval-grounded outputs and human-review boundaries.
 - [Python Backend Portfolio](../README.md)
-- [QA Engineering Portfolio](https://github.com/blvxx/qa-engineering-portfolio)
+- [QA Engineering Portfolio](https://github.com/blvxx/qa-engineering-labs)
 
 ---
 Maintainer: [Artem Kalinin](https://github.com/blvxx)

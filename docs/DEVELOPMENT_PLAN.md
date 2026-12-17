@@ -1,0 +1,26 @@
+# Python Backend Projects — development plan
+
+**Plan date:** 2026-12-17
+
+## P0 — predictable verification
+- [ ] Add a root verification script that installs/tests each child project in its own environment or isolated job.
+- [ ] Publish separate CI status and command instructions for each child.
+- [ ] Check all .env.example files and ensure no real secrets or IDs are present.
+- [ ] Sync root README status with each child README and latest CI evidence.
+
+## P1 — backend reliability
+- [ ] Business Assistant: add explicit API contract/version tests and tenant-isolation negative cases.
+- [ ] Support Triage: expand retrieval fixtures, stale-document handling, refusal cases and invalid evidence references.
+- [ ] Telegram Assistant: retain database-backed retry, dead-letter, outbox, backup/restore and multi-instance tests.
+- [ ] Add shared lightweight conventions for configuration, UTC timestamps, structured errors and logging without forcing shared runtime dependencies.
+
+## P2 — live-provider evidence
+- [ ] Create opt-in, cost-bounded live evaluation instructions for LLM projects.
+- [ ] Record model identifier, prompt/data version, test set, metrics and failure cases when live runs occur.
+- [ ] Do not place API keys or production business data in CI or fixtures.
+
+## P3 — deployment readiness
+- [ ] For Telegram, complete a documented host-level smoke, restart, backup and restore runbook before claiming a public deployment.
+- [ ] For AI services, define auth, rate limits, data retention and operational logging before exposing public endpoints.
+
+**Definition of done:** each child can be installed and tested independently, with clear evidence and no false production claims.

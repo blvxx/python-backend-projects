@@ -2,7 +2,7 @@
 
 from enum import StrEnum
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Severity(StrEnum):
@@ -29,10 +29,10 @@ class SupportTriageResult(BaseModel):
 
     severity: Severity
     category: Category
-    summary: str
-    root_cause_hypotheses: list[str]
-    read_only_checks: list[str]
-    customer_reply_draft: str
+    summary: str = Field(min_length=1, max_length=1200)
+    root_cause_hypotheses: list[str] = Field(max_length=8)
+    read_only_checks: list[str] = Field(max_length=24)
+    customer_reply_draft: str = Field(min_length=1, max_length=1600)
     escalation_required: bool
-    confidence: float
-    evidence_ids: list[str]
+    confidence: float = Field(ge=0.0, le=1.0)
+    evidence_ids: list[str] = Field(max_length=8)

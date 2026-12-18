@@ -1,8 +1,8 @@
 """Environment-based application settings."""
 
 import os
-from urllib.parse import urlsplit
 from dataclasses import dataclass
+from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
 

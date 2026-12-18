@@ -55,7 +55,7 @@ Set BOT_MODE=polling. Use one active polling process for the bot token. Do not s
 
 ### Multi-replica webhook mode
 
-Set BOT_MODE=webhook, WEBHOOK_BASE_URL=https://bot.example.com, WEBHOOK_SECRET to a random value containing only letters/digits/underscore/hyphen, WEBHOOK_PATH=/telegram/webhook, DATABASE_URL and REDIS_URL.
+Set BOT_MODE=webhook, WEBHOOK_BASE_URL=https://bot.example.com (origin only, optional port; no credentials or URL path), WEBHOOK_SECRET to 1-256 ASCII letters/digits/underscore/hyphen, WEBHOOK_PATH=/telegram/webhook (safe absolute path; no query, fragment, duplicate slash or health/metrics route), DATABASE_URL and REDIS_URL.
 
 Requirements:
 

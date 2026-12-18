@@ -10,6 +10,8 @@
 
 ## P1 — backend reliability
 - [ ] Business Assistant: add explicit API contract/version tests and tenant-isolation negative cases.
+- [x] Support Triage: restrict diagnostic checks to the retrieved runbook allowlist; reject unknown/rephrased suggestions and force escalation.
+- [x] Support Triage: constrain structured confidence, text lengths and list sizes; add boundary tests.
 - [ ] Support Triage: expand retrieval fixtures, stale-document handling, refusal cases and invalid evidence references.
 - [ ] Telegram Assistant: retain database-backed retry, dead-letter, outbox, backup/restore and multi-instance tests.
 - [ ] Add shared lightweight conventions for configuration, UTC timestamps, structured errors and logging without forcing shared runtime dependencies.

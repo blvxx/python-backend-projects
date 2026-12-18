@@ -8,8 +8,8 @@ from urllib.parse import urlsplit
 from dotenv import load_dotenv
 
 
-_WEBHOOK_PATH_PATTERN = re.compile(r"/[A-Za-z0-9/_-]{1,199}\Z")
-_WEBHOOK_SECRET_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,256}\Z")
+_WEBHOOK_PATH_PATTERN = re.compile(r"/[A-Za-z0-9/_-]{1,199}")
+_WEBHOOK_SECRET_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,256}")
 _RESERVED_WEBHOOK_PATHS = {"/healthz", "/readyz", "/metrics"}
 
 

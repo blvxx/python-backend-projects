@@ -2,7 +2,6 @@
 
 import os
 from dataclasses import dataclass
-from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
 
@@ -17,6 +16,8 @@ _RESERVED_WEBHOOK_PATHS = {"/healthz", "/readyz", "/metrics"}
 
 
 def _validate_webhook_base_url(value: str) -> None:
+    from urllib.parse import urlsplit
+
     try:
         parsed = urlsplit(value)
         port = parsed.port

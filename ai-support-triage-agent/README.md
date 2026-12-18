@@ -57,7 +57,7 @@ Run offline checks:
     ruff check src tests
     pytest -q
 
-The unit tests use a fake provider and require no API key. They verify retrieval grounding, invalid citation removal, escalation policy, and state-changing suggestion removal.
+The unit tests use a fake provider and require no API key. They verify retrieval grounding, invalid citation removal, escalation policy, rejection of unapproved or state-changing checks, normalization of approved checks, and structured-output limits.
 
 A separate live regression evaluator is available:
 

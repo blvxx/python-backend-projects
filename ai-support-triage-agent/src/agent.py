@@ -108,6 +108,7 @@ class CaseTriageAgent:
                 "category": result.category.value,
                 "confidence": result.confidence,
                 "evidence_count": len(result.evidence_ids),
+                "removed_check_count": removed_check_count,
                 "escalation_required": result.escalation_required,
             },
         )

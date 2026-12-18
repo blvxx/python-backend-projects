@@ -13,6 +13,7 @@ Read the root README.md, then the README and docs inside the specific child proj
 - Install dependencies from that child's requirements/pyproject; do not create a root venv/requirements file that mixes dependencies.
 - Keep demo/customer data synthetic. Never add bot tokens, OpenAI keys, real Telegram IDs, customer enquiries or bank records.
 - LLM input is untrusted. Preserve evidence allowlists, strict schemas, prompt-injection handling and human approval.
+- Support-triage diagnostic checks must be allow-listed against the exact retrieved runbook checks; regex-only dangerous-word filters are not a sufficient read-only guarantee.
 - The business assistant must execute only allow-listed read-only skills; an LLM plan cannot directly access data or perform writes.
 - Telegram message processing must preserve idempotency, transactional outbox semantics, access checks and at-least-once delivery documentation.
 - Do not claim a live hosted deployment or live model accuracy unless it was actually run and recorded.

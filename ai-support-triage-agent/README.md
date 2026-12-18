@@ -44,7 +44,8 @@ The output includes severity, category, concise summary, hypotheses, read-only d
 - Structured Outputs with a Pydantic contract; refusal and non-completed responses are handled as errors.
 - Retrieved evidence IDs are allow-listed; hallucinated citations are removed and force escalation.
 - The incident report is treated as untrusted input; prompt injection instructions inside it are explicitly ignored.
-- State-changing suggestions (restart, delete, deploy, permission changes and similar) are removed and force escalation.
+- Diagnostic checks must exactly match a read-only check in the retrieved runbooks (case and whitespace are normalized). Unknown or rephrased suggestions are removed and force escalation; the word-pattern check remains defense in depth.
+- Structured results bound confidence to 0–1 and cap text/list sizes before the result is returned.
 - No agent tool can execute shell commands or modify external systems.
 - Logs contain a short case fingerprint and triage metadata, not the raw report or user data.
 - The CLI requires an API key and never embeds credentials in the repository.

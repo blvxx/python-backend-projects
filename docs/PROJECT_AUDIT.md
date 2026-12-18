@@ -1,6 +1,6 @@
 # Python Backend Projects — project audit
 
-**Audit date:** 2026-12-17
+**Audit date:** 2026-12-18
 
 ## Current shape
 An aggregator of three independent backend/AI projects: an SME business assistant case study, an AI support triage agent and a Telegram lead-capture assistant. Each child has its own code, dependency set, tests and README.

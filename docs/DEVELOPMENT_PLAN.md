@@ -1,6 +1,6 @@
 # Python Backend Projects — development plan
 
-**Plan date:** 2026-12-17
+**Plan date:** 2026-12-18
 
 ## P0 — predictable verification
 - [ ] Add a root verification script that installs/tests each child project in its own environment or isolated job.
@@ -14,6 +14,7 @@
 - [x] Support Triage: constrain structured confidence, text lengths and list sizes; add boundary tests.
 - [ ] Support Triage: expand retrieval fixtures, stale-document handling, refusal cases and invalid evidence references.
 - [ ] Telegram Assistant: retain database-backed retry, dead-letter, outbox, backup/restore and multi-instance tests.
+- [x] Harden Telegram webhook origin/path/secret configuration and add positive/negative boundary tests.
 - [ ] Add shared lightweight conventions for configuration, UTC timestamps, structured errors and logging without forcing shared runtime dependencies.
 
 ## P2 — live-provider evidence

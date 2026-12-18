@@ -27,7 +27,9 @@ def result(
         category=category,
         summary="The upstream service may be unavailable.",
         root_cause_hypotheses=["The upstream listener may not be accepting connections."],
-        read_only_checks=read_only_checks or ["Inspect recent Nginx error-log entries."],
+        read_only_checks=read_only_checks or [
+            "Inspect recent Nginx error-log entries for the failing upstream address and port."
+        ],
         customer_reply_draft="We are investigating the upstream connectivity issue.",
         escalation_required=escalate,
         confidence=confidence,
@@ -70,16 +72,55 @@ async def test_state_changing_suggestion_is_removed() -> None:
     provider = FakeProvider(
         result(read_only_checks=[
             "Restart the service to restore availability.",
-            "Inspect recent Nginx error-log entries.",
+            "Inspect recent Nginx error-log entries for the failing upstream address and port.",
         ])
     )
     agent = CaseTriageAgent(knowledge_base(), provider)
 
     output = await agent.triage("Nginx returns 502 Bad Gateway from its upstream.")
 
-    assert len(output.read_only_checks) == 2
-    assert all("restart" not in check.lower() for check in output.read_only_checks)
+    assert output.read_only_checks == [
+        "Inspect recent Nginx error-log entries for the failing upstream address and port."
+    ]
     assert output.escalation_required is True
+
+
+async def test_unapproved_rephrased_check_is_removed_and_escalated() -> None:
+    provider = FakeProvider(
+        result(
+            read_only_checks=[
+                "Scale the deployment to three replicas to restore availability.",
+            ]
+        )
+    )
+    agent = CaseTriageAgent(knowledge_base(), provider)
+
+    output = await agent.triage(
+        "Nginx returns 502 Bad Gateway from its upstream connection."
+    )
+
+    assert output.read_only_checks == []
+    assert output.escalation_required is True
+
+
+async def test_runbook_check_is_matched_with_whitespace_and_case_normalization() -> None:
+    provider = FakeProvider(
+        result(
+            read_only_checks=[
+                "  inspect RECENT Nginx error-log entries for the failing upstream address and port.  "
+            ]
+        )
+    )
+    agent = CaseTriageAgent(knowledge_base(), provider)
+
+    output = await agent.triage(
+        "Nginx returns 502 Bad Gateway from its upstream connection."
+    )
+
+    assert output.read_only_checks == [
+        "Inspect recent Nginx error-log entries for the failing upstream address and port."
+    ]
+    assert output.escalation_required is False
 
 
 async def test_missing_knowledge_evidence_forces_escalation() -> None:

@@ -1,7 +1,7 @@
 """Environment-based application settings."""
 
 import os
-import urllib.parse
+from urllib.parse import urlsplit
 from dataclasses import dataclass
 
 from dotenv import load_dotenv
@@ -18,7 +18,7 @@ _RESERVED_WEBHOOK_PATHS = {"/healthz", "/readyz", "/metrics"}
 
 def _validate_webhook_base_url(value: str) -> None:
     try:
-        parsed = urllib.parse.urlsplit(value)
+        parsed = urlsplit(value)
         port = parsed.port
     except ValueError as exc:
         raise ValueError("WEBHOOK_BASE_URL must be a valid HTTPS origin") from exc

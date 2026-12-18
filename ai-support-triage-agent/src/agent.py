@@ -66,19 +66,29 @@ class CaseTriageAgent:
             source_id for source_id in result.evidence_ids if source_id in allowed_ids
         ]
 
-        unsafe_checks = [
-            check for check in result.read_only_checks
-            if _STATE_CHANGING_PATTERN.search(check)
-        ]
-        if unsafe_checks:
-            result.read_only_checks = [
-                check for check in result.read_only_checks
-                if not _STATE_CHANGING_PATTERN.search(check)
-            ]
+        # A regex can catch known dangerous verbs, but it cannot prove that a
+        # newly phrased model suggestion is read-only. Only exact checks from
+        # the retrieved, locally maintained runbooks are allowed through.
+        allowed_checks = {
+            " ".join(check.split()).casefold(): check
+            for document in documents
+            for check in document.read_only_checks
+        }
+        accepted_checks: list[str] = []
+        removed_check_count = 0
+        for check in result.read_only_checks:
+            canonical_check = allowed_checks.get(" ".join(check.split()).casefold())
+            if (
+                canonical_check is None
+                or _STATE_CHANGING_PATTERN.search(canonical_check)
+            ):
+                removed_check_count += 1
+                continue
+            if canonical_check not in accepted_checks:
+                accepted_checks.append(canonical_check)
+        result.read_only_checks = accepted_checks
+        if removed_check_count:
             result.escalation_required = True
-            result.read_only_checks.append(
-                "A state-changing suggestion was removed; use the approved change process."
-            )
 
         if (
             not documents

@@ -8,8 +8,8 @@ from urllib.parse import urlsplit
 from dotenv import load_dotenv
 
 
-_WEBHOOK_PATH_PATTERN = re.compile(r"/[A-Za-z0-9/_-]{1,199}\\Z")
-_WEBHOOK_SECRET_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,256}\\Z")
+_WEBHOOK_PATH_PATTERN = re.compile(r"/[A-Za-z0-9/_-]{1,199}\Z")
+_WEBHOOK_SECRET_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,256}\Z")
 _RESERVED_WEBHOOK_PATHS = {"/healthz", "/readyz", "/metrics"}
 
 
@@ -105,8 +105,7 @@ class Settings:
             webhook_base_url = None
         webhook_secret = os.getenv("WEBHOOK_SECRET", "").strip() or None
         webhook_path = os.getenv("WEBHOOK_PATH", "/telegram/webhook").strip()
-        if not webhook_path.startswith("/"):
-            raise ValueError("WEBHOOK_PATH must start with '/'")
+        _validate_webhook_path(webhook_path)
 
         if bot_mode == "webhook":
             if not database_url or not database_url.startswith(
@@ -115,12 +114,13 @@ class Settings:
                 raise ValueError("Webhook/multi-replica mode requires PostgreSQL DATABASE_URL")
             if not redis_url:
                 raise ValueError("Webhook/multi-replica mode requires REDIS_URL")
-            if not webhook_base_url or urlparse(webhook_base_url).scheme != "https":
+            if not webhook_base_url:
                 raise ValueError("Webhook mode requires an HTTPS WEBHOOK_BASE_URL")
-            if not webhook_secret or not all(
-                char.isalnum() or char in "_-" for char in webhook_secret
-            ):
-                raise ValueError("WEBHOOK_SECRET must use only letters, digits, '_' or '-'")
+            _validate_webhook_base_url(webhook_base_url)
+            if not webhook_secret or not _WEBHOOK_SECRET_PATTERN.fullmatch(webhook_secret):
+                raise ValueError(
+                    "WEBHOOK_SECRET must contain 1-256 ASCII letters, digits, '_' or '-'"
+                )
 
         port = int(os.getenv("WEB_SERVER_PORT", "").strip() or os.getenv("PORT", "8080").strip())
         if not 1 <= port <= 65535:

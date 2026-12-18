@@ -157,9 +157,9 @@ The **28 November 2026** GitHub Actions run [completed successfully](https://git
 | REDIS_URL | Recommended | Shared Redis URL for persistent FSM; required for webhook mode |
 | BOT_MODE | No | polling (single replica) or webhook (horizontal scaling) |
 | FSM_STATE_TTL_SECONDS | No | Redis FSM state/data TTL, default 86400 |
-| WEBHOOK_BASE_URL | Webhook only | Public HTTPS URL used by Telegram |
-| WEBHOOK_SECRET | Webhook only | Telegram webhook secret token |
-| WEBHOOK_PATH | No | Webhook route, default /telegram/webhook |
+| WEBHOOK_BASE_URL | Webhook only | HTTPS origin only (host and optional port; no credentials, path, query or fragment) |
+| WEBHOOK_SECRET | Webhook only | 1-256 ASCII letters, digits, underscore or hyphen |
+| WEBHOOK_PATH | No | Safe absolute route, 2-200 characters; no query, fragment, encoded path, duplicate slash or health/metrics route |
 | WEB_SERVER_PORT | No | Health/metrics/webhook port, default 8080 |
 | ADMIN_CHAT_ID | No | Chat that receives new enquiry notifications |
 | ADMIN_USER_ID | No | User ID allowed to run /leads |

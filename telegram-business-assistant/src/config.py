@@ -1,15 +1,18 @@
 """Environment-based application settings."""
 
 import os
-import re
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
 
 
-_WEBHOOK_PATH_PATTERN = re.compile(r"/[A-Za-z0-9/_-]{1,199}")
-_WEBHOOK_SECRET_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,256}")
+_WEBHOOK_PATH_CHARACTERS = frozenset(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/_-"
+)
+_WEBHOOK_SECRET_CHARACTERS = frozenset(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-"
+)
 _RESERVED_WEBHOOK_PATHS = {"/healthz", "/readyz", "/metrics"}
 
 
@@ -38,7 +41,10 @@ def _validate_webhook_base_url(value: str) -> None:
 
 def _validate_webhook_path(value: str) -> None:
     if (
-        not _WEBHOOK_PATH_PATTERN.fullmatch(value)
+        not value.startswith("/")
+        or not 2 <= len(value) <= 200
+        or not value.isascii()
+        or any(char not in _WEBHOOK_PATH_CHARACTERS for char in value)
         or "//" in value
         or value.endswith("/")
         or value in _RESERVED_WEBHOOK_PATHS
@@ -117,7 +123,12 @@ class Settings:
             if not webhook_base_url:
                 raise ValueError("Webhook mode requires an HTTPS WEBHOOK_BASE_URL")
             _validate_webhook_base_url(webhook_base_url)
-            if not webhook_secret or not _WEBHOOK_SECRET_PATTERN.fullmatch(webhook_secret):
+            if (
+                not webhook_secret
+                or not 1 <= len(webhook_secret) <= 256
+                or not webhook_secret.isascii()
+                or any(char not in _WEBHOOK_SECRET_CHARACTERS for char in webhook_secret)
+            ):
                 raise ValueError(
                     "WEBHOOK_SECRET must contain 1-256 ASCII letters, digits, '_' or '-'"
                 )

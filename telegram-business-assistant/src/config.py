@@ -1,10 +1,52 @@
 """Environment-based application settings."""
 
 import os
+import re
 from dataclasses import dataclass
-from urllib.parse import urlparse
+from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
+
+
+_WEBHOOK_PATH_PATTERN = re.compile(r"/[A-Za-z0-9/_-]{1,199}\\Z")
+_WEBHOOK_SECRET_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,256}\\Z")
+_RESERVED_WEBHOOK_PATHS = {"/healthz", "/readyz", "/metrics"}
+
+
+def _validate_webhook_base_url(value: str) -> None:
+    try:
+        parsed = urlsplit(value)
+        port = parsed.port
+    except ValueError as exc:
+        raise ValueError("WEBHOOK_BASE_URL must be a valid HTTPS origin") from exc
+
+    if (
+        parsed.scheme.lower() != "https"
+        or not parsed.hostname
+        or parsed.username is not None
+        or parsed.password is not None
+        or parsed.path not in {"", "/"}
+        or parsed.query
+        or parsed.fragment
+        or any(char.isspace() or ord(char) < 33 for char in parsed.netloc)
+        or (port is not None and not 1 <= port <= 65535)
+    ):
+        raise ValueError(
+            "WEBHOOK_BASE_URL must be an HTTPS origin without credentials, path, query or fragment"
+        )
+
+
+def _validate_webhook_path(value: str) -> None:
+    if (
+        not _WEBHOOK_PATH_PATTERN.fullmatch(value)
+        or "//" in value
+        or value.endswith("/")
+        or value in _RESERVED_WEBHOOK_PATHS
+        or any(segment in {".", ".."} for segment in value.split("/"))
+    ):
+        raise ValueError(
+            "WEBHOOK_PATH must be a safe absolute path (1-200 ASCII letters, digits, '_' or '-')"
+        )
 
 
 def _optional_int(name: str) -> int | None:

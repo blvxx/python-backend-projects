@@ -88,7 +88,7 @@ Engineering topics:
 
 Reusable Python HTTP client and pytest suite covering REST methods, schemas, negative cases, pagination, timeouts and safe retry behavior.
 
-[Successful CI run — 62 tests](https://github.com/blvxx/qa-engineering-labs/actions/workflows/api-automation.yml)
+[Successful CI run — 40 deterministic tests; 27 optional live checks](https://github.com/blvxx/qa-engineering-labs/actions/workflows/api-automation.yml)
 
 ## Engineering approach
 

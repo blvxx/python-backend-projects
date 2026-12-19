@@ -38,5 +38,15 @@ jobs:
           pip install -r requirements.txt
       - name: Compile application and tests
         run: python -m compileall -q .
+      - name: Prepare machine-readable test report
+        run: mkdir -p test-results
       - name: Run API tests
-        run: pytest -q
+        run: pytest -q --junitxml=test-results/ai-business-assistant-junit.xml
+      - name: Upload AI business assistant test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-business-assistant-junit
+          path: ai-business-assistant-product/prototype/test-results/ai-business-assistant-junit.xml
+          if-no-files-found: warn
+          retention-days: 14

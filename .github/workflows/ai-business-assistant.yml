@@ -4,9 +4,21 @@ on:
   push:
     paths:
       - "ai-business-assistant-product/**"
+      - "AGENTS.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - "README.md"
+      - "docs/**"
+      - ".github/**"
   pull_request:
     paths:
       - "ai-business-assistant-product/**"
+      - "AGENTS.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - "README.md"
+      - "docs/**"
+      - ".github/**"
   workflow_dispatch:
 
 jobs:

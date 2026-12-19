@@ -5,10 +5,22 @@ on:
     paths:
       - "telegram-business-assistant/**"
       - ".github/workflows/telegram-business-assistant.yml"
+      - "AGENTS.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - "README.md"
+      - "docs/**"
+      - ".github/**"
   pull_request:
     paths:
       - "telegram-business-assistant/**"
       - ".github/workflows/telegram-business-assistant.yml"
+      - "AGENTS.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - "README.md"
+      - "docs/**"
+      - ".github/**"
   workflow_dispatch:
 
 jobs:

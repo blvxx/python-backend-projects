@@ -5,10 +5,22 @@ on:
     paths:
       - "ai-support-triage-agent/**"
       - ".github/workflows/ai-support-triage-agent.yml"
+      - "AGENTS.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - "README.md"
+      - "docs/**"
+      - ".github/**"
   pull_request:
     paths:
       - "ai-support-triage-agent/**"
       - ".github/workflows/ai-support-triage-agent.yml"
+      - "AGENTS.md"
+      - "CONTRIBUTING.md"
+      - "SECURITY.md"
+      - "README.md"
+      - "docs/**"
+      - ".github/**"
   workflow_dispatch:
 
 jobs:

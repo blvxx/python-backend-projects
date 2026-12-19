@@ -1,0 +1,33 @@
+name: Feature request
+description: Propose a backend or integration capability.
+title: "[FEATURE] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: Affected project
+      options:
+        - Telegram Business Assistant
+        - AI Support Triage Agent
+        - SME AI Business Assistant
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and intended user
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria and data contract
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Security, privacy and operational risks
+    validations:
+      required: true

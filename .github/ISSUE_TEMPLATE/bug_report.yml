@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible backend or integration defect.
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: Affected project
+      options:
+        - Telegram Business Assistant
+        - AI Support Triage Agent
+        - SME AI Business Assistant
+        - Shared documentation / CI
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Observed and expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps and safe test data
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Error output or test evidence
+      description: Redact tokens, Telegram IDs and personal/business data.
+    validations:
+      required: false

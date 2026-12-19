@@ -40,7 +40,17 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Lint source and tests
         run: ruff check src tests evals
+      - name: Prepare machine-readable test report
+        run: mkdir -p test-results
       - name: Run offline tests
-        run: pytest -q
+        run: pytest -q --junitxml=test-results/ai-support-triage-junit.xml
+      - name: Upload support triage test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-support-triage-junit
+          path: ai-support-triage-agent/test-results/ai-support-triage-junit.xml
+          if-no-files-found: warn
+          retention-days: 14
       - name: Verify CLI entry point
         run: python -m src.cli --help

@@ -14,7 +14,7 @@ paths:
       security:
         - DemoBearer: []
       summary: Ask a question against approved read-only business skills
-      operationId: submitAssistantQuery
+      operationId: query_assistant_v1_assistant_query_post
       requestBody:
         required: true
         content:

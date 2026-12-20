@@ -15,7 +15,7 @@ A structured end-to-end case for an AI assistant that helps SME owners understan
 - AS-IS / TO-BE flow and dialogue scenarios, including clarification and fallback paths.
 - AI behavior policy: evidence grounding, tenant isolation, permissions, prompt-injection handling and human escalation.
 - Requirements traceability matrix and prioritised MVP backlog.
-- OpenAPI contract for the assistant endpoint.
+- OpenAPI 3.1 contract for the versioned `/v1/assistant/query` endpoint, with a named Bearer security scheme, demo-tenant enum and required period boundaries.
 - Runnable FastAPI prototype with synthetic tenant data and read-only invoice/revenue skills.
 - Optional OpenAI intent planner with structured output; deterministic planner remains the default.
 
@@ -70,7 +70,7 @@ The demo data is synthetic. Tenant IDs are demo identifiers, not real organisati
 ## Latest verification
 
 - [AI Business Assistant Prototype CI workflow and current run history](https://github.com/blvxx/python-backend-projects/actions/workflows/ai-business-assistant.yml). Historical run and artifact IDs from the former `python-backend-portfolio` repository are not valid evidence links for this repository.
-- The workflow compiles the FastAPI application and runs the API test suite, including tenant isolation, unsupported writes, explicit revenue date filtering, invalid/unverified periods and deterministic/LLM intent-planner contracts. The suite passed 17 tests.
+- The workflow compiles the FastAPI application and runs the API test suite, including positive alpha/beta tenant isolation, mismatch/invalid-scheme denial, planner-input minimisation, generated OpenAPI contract, unsupported writes, explicit revenue date filtering, invalid/unverified periods and deterministic/LLM intent-planner contracts.
 
 ## Evidence and limitations
 

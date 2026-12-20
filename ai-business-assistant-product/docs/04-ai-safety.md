@@ -11,7 +11,7 @@ The backend owns authenticated actor and tenant context, authorization decisions
 | ID | Risk | Control | Verification |
 |---|---|---|---|
 | AI-01 | Hallucinated amounts or invoice facts | Facts originate from skill output; no free-form numeric completion | Inject unsupported values into model output and assert rejection |
-| AI-02 | Cross-tenant disclosure | Tenant comes from trusted auth context; every query is tenant-scoped | Cross-tenant negative tests |
+| AI-02 | Cross-tenant disclosure | Demo bearer token is resolved to a fixed tenant before planner execution; every skill reads only that tenant's fixture | Alpha/Beta isolation, mismatch denial and planner-input boundary tests |
 | AI-03 | Prompt injection | User/retrieved content is untrusted; policy and tool permissions are external | Adversarial prompt tests |
 | AI-04 | Unsafe write action | Read-only tool allow-list; no mutation tool in MVP | Attempt payment/status-change requests |
 | AI-05 | Ambiguous metric definition | Versioned metric dictionary and clarification behavior | Missing/ambiguous period and definition tests |
@@ -25,7 +25,7 @@ The backend owns authenticated actor and tenant context, authorization decisions
 
 The optional OpenAI Responses API component returns only a typed intent plan: allowed intent, explicit ISO date boundaries, clarification status and a short reason. It is not given any tool definitions or business records. It cannot access the tenant, invoice fixtures, database, external APIs or write operations.
 
-The API performs authentication/tenant validation before calling the planner. After parsing, the backend validates the intent against the allow-list, validates date boundaries and executes the deterministic skill. A planner error returns a service-unavailable response; it does not silently invent a business answer. The default deterministic planner is used in CI.
+The API uses the documented `DemoBearer` HTTP security scheme and performs token-to-tenant validation before calling the planner. The planner receives only the question and a boolean indicating whether a structured period was supplied; it never receives tenant identity or invoice records. After parsing, the backend validates the intent against the allow-list, validates date boundaries and executes the deterministic skill. A planner error returns a service-unavailable response; it does not silently invent a business answer. The default deterministic planner is used in CI.
 
 ## Tool and skill contract
 

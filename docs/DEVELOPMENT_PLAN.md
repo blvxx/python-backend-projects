@@ -9,7 +9,7 @@
 - [ ] Sync root README status with each child README and latest CI evidence.
 
 ## P1 — backend reliability
-- [ ] Business Assistant: add explicit API contract/version tests and tenant-isolation negative cases.
+- [x] Business Assistant: verify the generated `/v1` API contract, named Bearer scheme, required date boundaries, demo-tenant schema and read-only response shape; add positive alpha/beta isolation and negative auth/planner-boundary tests.
 - [x] Support Triage: restrict diagnostic checks to the retrieved runbook allowlist; reject unknown/rephrased suggestions and force escalation.
 - [x] Support Triage: constrain structured confidence, text lengths and list sizes; add boundary tests.
 - [ ] Support Triage: expand retrieval fixtures, stale-document handling, refusal cases and invalid evidence references.

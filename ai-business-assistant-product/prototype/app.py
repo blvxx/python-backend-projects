@@ -4,7 +4,8 @@ from decimal import Decimal
 from functools import lru_cache
 from typing import Literal
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, Field
 
 from planner import (
@@ -22,6 +23,7 @@ app = FastAPI(
 AS_OF = datetime(2026, 11, 24, 12, 0, tzinfo=timezone.utc)
 # Public fixture tokens are for local demo only; never use them outside this repository.
 DEMO_TOKENS = {"demo-alpha-token": "demo-alpha", "demo-beta-token": "demo-beta"}
+demo_bearer = HTTPBearer(auto_error=False, scheme_name="DemoBearer")
 
 # Defense in depth: write requests are rejected by the API before the planner runs.
 # Keep this independent from model output so a planner mistake cannot enable mutations.
@@ -99,12 +101,12 @@ def health():
 @app.post("/v1/assistant/query", response_model=AssistantAnswer)
 async def query_assistant(
     request: AssistantQuery,
-    authorization: str | None = Header(default=None),
+    credentials: HTTPAuthorizationCredentials | None = Depends(demo_bearer),
 ):
     # The demo token-to-tenant mapping is public fixture data, not real authentication.
-    if not authorization or not authorization.startswith("Bearer "):
+    if credentials is None:
         raise HTTPException(status_code=403, detail="Bearer token is required")
-    token = authorization.removeprefix("Bearer ").strip()
+    token = credentials.credentials.strip()
     authenticated_tenant = DEMO_TOKENS.get(token)
     if not authenticated_tenant:
         raise HTTPException(status_code=403, detail="Invalid demo token")

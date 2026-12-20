@@ -16,7 +16,7 @@
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
 | FR-01 | Intent routing | Recognise unpaid-invoice and paid-revenue intents; unknown intent is not guessed |
-| FR-02 | Tenant resolution | Use authenticated tenant context; reject mismatched or missing context |
+| FR-02 | Tenant resolution | Resolve the fixed demo bearer token to a demo tenant before planner execution; reject wrong scheme, unknown token and mismatched body tenant |
 | FR-03 | Invoice retrieval | Return invoice ID, due date, amount, currency and status for authorised records |
 | FR-04 | Revenue aggregation | Aggregate paid invoices for the requested period and currency |
 | FR-05 | Evidence | Include source name, record IDs, extraction timestamp and metric definition |

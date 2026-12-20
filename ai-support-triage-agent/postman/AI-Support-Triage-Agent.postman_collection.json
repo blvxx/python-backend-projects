@@ -1,0 +1,195 @@
+{
+  "info": {
+    "name": "AI Support Triage Agent — Local API",
+    "description": "Manual regression checks for the local FastAPI adapter. Start the server with `uvicorn src.api:app --host 127.0.0.1 --port 8000`. Configure OPENAI_API_KEY in the server process for readiness and live triage. The Analyze incident request calls the configured model provider and may incur API usage. No request in this collection performs operational actions or sends customer messages.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Liveness",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health/live"
+        },
+        "description": "Process-only health check; does not call the model provider."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"returns HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test(\"reports process status\", function () { pm.expect(body.status).to.eql(\"ok\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Readiness — provider configured",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health/ready"
+        },
+        "description": "Expects HTTP 200 when OPENAI_API_KEY is configured in the API server process. A missing key should return 503."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"provider is configured\", function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test(\"returns readiness metadata\", function () {",
+              "  pm.expect(body.status).to.eql(\"ready\");",
+              "  pm.expect(body.provider).to.eql(\"configured\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Triage — valid Nginx incident",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"incident_report\": \"Nginx returns 502 Bad Gateway. The upstream connection is refused after a recent deploy.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/triage"
+        },
+        "description": "Calls the configured model provider. This is a live API request and may incur usage. The result is a proposal for human review, not an executed diagnosis."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"returns HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "pm.test(\"matches the structured triage contract\", function () {",
+              "  [\"severity\", \"category\", \"summary\", \"root_cause_hypotheses\", \"read_only_checks\",",
+              "   \"customer_reply_draft\", \"escalation_required\", \"confidence\", \"evidence_ids\"]",
+              "    .forEach((key) => pm.expect(body).to.have.property(key));",
+              "  pm.expect([\"low\", \"medium\", \"high\", \"critical\"]).to.include(body.severity);",
+              "  pm.expect([\"availability\", \"performance\", \"database\", \"network\", \"deployment\", \"security\", \"unknown\"])",
+              "    .to.include(body.category);",
+              "  pm.expect(body.summary).to.be.a(\"string\");",
+              "  pm.expect(body.root_cause_hypotheses).to.be.an(\"array\");",
+              "  pm.expect(body.read_only_checks).to.be.an(\"array\");",
+              "  pm.expect(body.customer_reply_draft).to.be.a(\"string\");",
+              "  pm.expect(body.escalation_required).to.be.a(\"boolean\");",
+              "  pm.expect(body.confidence).to.be.within(0, 1);",
+              "  pm.expect(body.evidence_ids).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validation — report too short",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"incident_report\": \"too short\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/triage"
+        },
+        "description": "Expects a validation error before any model-provider call."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"rejects short input with HTTP 422\", function () {",
+              "  pm.response.to.have.status(422);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validation — unexpected field",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"incident_report\": \"Nginx returns 502 Bad Gateway after a recent deploy.\",\n  \"execute_action\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/triage"
+        },
+        "description": "Expects the strict request model to reject fields outside the public contract."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"rejects unexpected fields with HTTP 422\", function () {",
+              "  pm.response.to.have.status(422);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ]
+}

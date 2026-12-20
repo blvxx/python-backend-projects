@@ -1,6 +1,6 @@
 # Python Backend Projects — project audit
 
-**Audit date:** 2026-12-18
+**Audit date:** 2026-12-20
 
 ## Current shape
 An aggregator of three independent backend/AI projects: an SME business assistant case study, an AI support triage agent and a Telegram lead-capture assistant. Each child has its own code, dependency set, tests and README.
@@ -13,7 +13,7 @@ An aggregator of three independent backend/AI projects: an SME business assistan
 - Deployment and live-provider limitations are explicitly disclosed.
 
 ## Gaps and risks
-1. There is no single root command that guarantees all child projects are installed and tested independently.
+1. A root verification helper now installs and tests each child in a separate temporary environment; service-backed PostgreSQL/Redis integration remains in the child-specific CI workflows.
 2. Live model accuracy/latency/spend evidence is not claimed; keep that distinction.
 3. Support triage originally used a deny-pattern to filter operational actions. The current allowlist now restricts checks to the exact read-only statements in retrieved runbooks, with unknown phrasing removed and escalated.
 4. Telegram's current shared runtime is CI validated but not represented as a public hosted service.
@@ -21,4 +21,4 @@ An aggregator of three independent backend/AI projects: an SME business assistan
 6. Root README summaries can become stale when child project status changes.
 
 ## Priority
-Add a reliable per-project verification matrix, keep safety boundaries intact and only then consider a shared development script or reusable component.
+Keep per-project verification reliable, complete the remaining Business Assistant tenant-isolation/API contract tests, expand support-triage retrieval/refusal coverage and retain explicit hosted-deployment boundaries.

@@ -1,10 +1,10 @@
 # Python Backend Projects — development plan
 
-**Plan date:** 2026-12-18
+**Plan date:** 2026-12-20
 
 ## P0 — predictable verification
-- [ ] Add a root verification script that installs/tests each child project in its own environment or isolated job.
-- [ ] Publish separate CI status and command instructions for each child.
+- [x] Add a root verification script that creates a temporary, project-specific virtual environment and runs each child's offline checks without sharing requirements.
+- [x] Maintain separate CI workflows for each child and document their independent verification commands.
 - [ ] Check all .env.example files and ensure no real secrets or IDs are present.
 - [ ] Sync root README status with each child README and latest CI evidence.
 

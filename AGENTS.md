@@ -21,3 +21,5 @@ Read the root README.md, then the README and docs inside the specific child proj
 
 ## Testing
 Follow commands in the selected child project's README and the relevant workflow under .github/workflows/. Use offline/fake-provider tests by default; live API evaluations must be explicit, bounded and documented.
+
+From the repository root, `python scripts/verify_projects.py --project all` creates a temporary virtual environment for each child and runs its offline checks without merging dependency sets. Use `--project business`, `--project triage` or `--project telegram` to verify one child. The script removes live API credentials and PostgreSQL/Redis service URLs from test subprocesses; service-backed integration tests remain the responsibility of the child-specific GitHub Actions workflows.

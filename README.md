@@ -116,6 +116,22 @@ These are independent projects and solution concepts. I do not present them as p
 
 ## Running and verification
 
+Each child project keeps its own dependencies and workflow. To verify all three projects from the repository root without creating a shared environment:
+
+```bash
+python scripts/verify_projects.py --project all
+```
+
+To run one child only:
+
+```bash
+python scripts/verify_projects.py --project business
+python scripts/verify_projects.py --project triage
+python scripts/verify_projects.py --project telegram
+```
+
+The helper creates a temporary virtual environment per child, installs only that child's requirements, runs its offline lint/compile/test checks, then removes the environments. API keys, bot credentials, PostgreSQL/Redis URLs and other live-service environment variables are stripped from test subprocesses. PostgreSQL/Redis-backed integration tests therefore remain covered by their dedicated GitHub Actions services; this local root command is an offline verification, not a hosted-service test.
+
 Each source project contains its own dependencies and setup instructions. Start with the linked README before running a service. CI links above show the checks that have actually completed successfully; a passing workflow does not imply a public production deployment.
 
 ## Scope and transparency

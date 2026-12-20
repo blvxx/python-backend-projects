@@ -10,3 +10,4 @@ This repository contains independent backend projects and analysis cases. Work o
 6. Preserve Telegram idempotency, access checks and transactional outbox behavior.
 7. Update documentation and test evidence only after the relevant project checks pass.
 8. Never commit tokens, real Telegram IDs, customer records, databases or local environment files.
+9. Before a cross-project handoff, run `python scripts/verify_projects.py --project all`; use `--project business`, `--project triage` or `--project telegram` for a scoped check. The helper uses separate temporary environments and offline tests.

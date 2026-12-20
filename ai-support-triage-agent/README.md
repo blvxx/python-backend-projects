@@ -55,7 +55,7 @@ uvicorn src.api:app --host 127.0.0.1 --port 8000
 Example request:
 
 ```bash
-curl -X POST http://127.0.0.1:8000/v1/triage \\
+curl -X POST http://127.0.0.1:8000/v1/triage \
   -H "Content-Type: application/json" \\
   -d '{"incident_report":"Nginx returns 502 Bad Gateway. The upstream connection is refused after a deploy."}'
 ```
@@ -83,7 +83,7 @@ Run offline checks:
     ruff check src tests
     pytest -q
 
-The unit tests use a fake provider and require no API key. They verify retrieval across each runbook, stale-document exclusion and review-window boundaries, invalid citation removal, escalation policy, provider refusal/incomplete/transport failure handling, rejection of unapproved or state-changing checks, normalization of approved checks, and structured-output limits.
+The unit tests use a fake provider and require no API key. They verify retrieval across each runbook, stale-document exclusion and review-window boundaries, invalid citation removal, escalation policy, provider refusal/incomplete/transport failure handling, rejection of unapproved or state-changing checks, normalization of approved checks, and structured-output limits. The HTTP API tests also cover liveness/readiness, strict request validation, grounded responses and sanitised provider failures without making a live model call.
 
 A separate live regression evaluator is available:
 

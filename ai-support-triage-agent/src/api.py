@@ -74,7 +74,11 @@ def create_app(agent: CaseTriageAgent | None = None) -> FastAPI:
 
         return {"status": "ok"}
 
-    @service.get("/health/ready", tags=["health"])
+    @service.get(
+        "/health/ready",
+        tags=["health"],
+        responses={503: {"description": "Triage provider is not configured"}},
+    )
     async def readiness() -> dict[str, str]:
         """Check local provider configuration, not remote model availability."""
 
@@ -93,6 +97,13 @@ def create_app(agent: CaseTriageAgent | None = None) -> FastAPI:
         response_model=SupportTriageResult,
         tags=["triage"],
         summary="Analyse an incident using current runbook evidence",
+        responses={
+            503: {
+                "description": (
+                    "Provider is not configured or automated triage is temporarily unavailable"
+                )
+            }
+        },
     )
     async def triage(request: TriageRequest) -> SupportTriageResult:
         """Return a structured proposal; never execute the suggested checks."""

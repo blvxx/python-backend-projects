@@ -3,7 +3,7 @@
 import json
 import re
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 
@@ -42,7 +42,7 @@ class KnowledgeBase:
             raise ValueError("Runbook source_id values must be unique")
         self._documents = documents
         self._by_id = {document.source_id: document for document in documents}
-        self._as_of = as_of or datetime.now(timezone.utc).date()
+        self._as_of = as_of or datetime.now(UTC).date()
 
     @classmethod
     def from_json(cls, path: str | Path) -> "KnowledgeBase":

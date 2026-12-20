@@ -39,6 +39,30 @@ Or pass a UTF-8 incident file:
 
 The output includes severity, category, concise summary, hypotheses, read-only diagnostic checks, evidence IDs, confidence, escalation decision and a customer reply draft.
 
+## Local HTTP API
+
+The same workflow can be called over HTTP by a local integration or a QA client. Start the API from this directory after installing the requirements and configuring `OPENAI_API_KEY`:
+
+```bash
+uvicorn src.api:app --host 127.0.0.1 --port 8000
+```
+
+- `GET /health/live` checks that the HTTP process is running.
+- `GET /health/ready` checks local provider configuration only; it does not call the model provider.
+- `POST /v1/triage` accepts JSON with one `incident_report` field (20–8000 non-whitespace characters) and returns the same evidence-validated structured result as the CLI.
+- `GET /docs` exposes the generated OpenAPI/Swagger documentation.
+
+Example request:
+
+```bash
+curl -X POST http://127.0.0.1:8000/v1/triage \\
+  -H "Content-Type: application/json" \\
+  -d '{"incident_report":"Nginx returns 502 Bad Gateway. The upstream connection is refused after a deploy."}'
+```
+
+Invalid input returns HTTP 422. Missing provider configuration or provider failures return a sanitised HTTP 503 response; internal provider details and incident text are not returned in API error messages. The API does not execute checks or send customer replies. It is a local integration demo, not an internet-facing deployment: add authentication, request rate limiting, TLS termination and deployment-specific privacy controls before exposing an instance beyond a trusted local environment.
+
+
 ## Engineering controls
 
 - Structured Outputs with a Pydantic contract; refusal and non-completed responses are handled as errors.

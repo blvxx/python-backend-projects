@@ -1,5 +1,5 @@
-from src.api import create_app
 from src.agent import CaseTriageAgent
+from src.api import create_app
 from src.knowledge import KnowledgeBase
 from src.schemas import Category, Severity, SupportTriageResult
 

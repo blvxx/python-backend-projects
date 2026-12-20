@@ -8,7 +8,7 @@ from pathlib import Path
 
 from src.agent import CaseTriageAgent
 from src.knowledge import KnowledgeBase
-from src.provider import OpenAITriageProvider
+from src.provider import AgentProviderError, OpenAITriageProvider
 
 
 async def _run(report: str) -> None:
@@ -19,7 +19,10 @@ async def _run(report: str) -> None:
     root = Path(__file__).resolve().parents[1]
     knowledge = KnowledgeBase.from_json(root / "knowledge_base" / "runbooks.json")
     provider = OpenAITriageProvider(api_key=api_key, model=model)
-    result = await CaseTriageAgent(knowledge, provider).triage(report)
+    try:
+        result = await CaseTriageAgent(knowledge, provider).triage(report)
+    except AgentProviderError as exc:
+        raise SystemExit(f"Automated triage is unavailable: {exc}") from exc
     print(json.dumps(result.model_dump(mode="json"), ensure_ascii=False, indent=2))
 
 

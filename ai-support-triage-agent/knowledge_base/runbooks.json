@@ -3,7 +3,14 @@
     "source_id": "KB-NGINX-502",
     "title": "Nginx 502 Bad Gateway",
     "product": "Nginx and upstream application service",
-    "keywords": ["nginx", "502", "bad gateway", "upstream", "connection refused", "gateway"],
+    "keywords": [
+      "nginx",
+      "502",
+      "bad gateway",
+      "upstream",
+      "connection refused",
+      "gateway"
+    ],
     "facts": [
       "A 502 response means Nginx could not obtain a valid response from the configured upstream.",
       "Possible causes include an unavailable upstream process, a wrong upstream address or port, or a local network/socket issue.",
@@ -16,13 +23,23 @@
     ],
     "escalation_notes": [
       "Escalate when the upstream is unavailable across multiple checks or when recovery requires a service restart or deployment."
-    ]
+    ],
+    "reviewed_at": "2026-12-20",
+    "review_interval_days": 180
   },
   {
     "source_id": "KB-POSTGRES-POOL",
     "title": "PostgreSQL connection pool saturation",
     "product": "PostgreSQL-backed application",
-    "keywords": ["postgres", "postgresql", "database", "pool", "connection", "too many clients", "timeout"],
+    "keywords": [
+      "postgres",
+      "postgresql",
+      "database",
+      "pool",
+      "connection",
+      "too many clients",
+      "timeout"
+    ],
     "facts": [
       "Pool acquisition timeouts can occur when the application exhausts its configured connection pool.",
       "Database-wide connection pressure and application pool saturation are related but distinct signals.",
@@ -35,13 +52,24 @@
     ],
     "escalation_notes": [
       "Escalate before changing pool limits, database settings or replica count."
-    ]
+    ],
+    "reviewed_at": "2026-12-20",
+    "review_interval_days": 180
   },
   {
     "source_id": "KB-DNS-TLS",
     "title": "DNS resolution and TLS certificate validation",
     "product": "HTTP service connectivity",
-    "keywords": ["dns", "resolve", "tls", "ssl", "certificate", "hostname", "handshake", "https"],
+    "keywords": [
+      "dns",
+      "resolve",
+      "tls",
+      "ssl",
+      "certificate",
+      "hostname",
+      "handshake",
+      "https"
+    ],
     "facts": [
       "A DNS failure prevents the client from resolving the service hostname to an address.",
       "TLS validation can fail when a certificate is expired, not yet valid, untrusted or does not cover the requested hostname.",
@@ -54,13 +82,23 @@
     ],
     "escalation_notes": [
       "Escalate before changing DNS records, certificates, trust stores or network policy."
-    ]
+    ],
+    "reviewed_at": "2026-12-20",
+    "review_interval_days": 180
   },
   {
     "source_id": "KB-K8S-RESTARTS",
     "title": "Kubernetes container restart investigation",
     "product": "Kubernetes workload",
-    "keywords": ["kubernetes", "pod", "container", "restart", "crashloopbackoff", "oom", "exit code"],
+    "keywords": [
+      "kubernetes",
+      "pod",
+      "container",
+      "restart",
+      "crashloopbackoff",
+      "oom",
+      "exit code"
+    ],
     "facts": [
       "Repeated container restarts can be caused by process crashes, failed probes, resource limits or dependency failures.",
       "An OOMKilled status indicates the container was terminated after exceeding its memory limit.",
@@ -73,6 +111,8 @@
     ],
     "escalation_notes": [
       "Escalate before editing a workload, changing resource limits or deleting/restarting a pod."
-    ]
+    ],
+    "reviewed_at": "2026-12-20",
+    "review_interval_days": 180
   }
 ]

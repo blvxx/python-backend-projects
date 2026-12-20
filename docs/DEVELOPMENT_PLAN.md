@@ -12,7 +12,7 @@
 - [x] Business Assistant: verify the generated `/v1` API contract, named Bearer scheme, required date boundaries, demo-tenant schema and read-only response shape; add positive alpha/beta isolation and negative auth/planner-boundary tests.
 - [x] Support Triage: restrict diagnostic checks to the retrieved runbook allowlist; reject unknown/rephrased suggestions and force escalation.
 - [x] Support Triage: constrain structured confidence, text lengths and list sizes; add boundary tests.
-- [ ] Support Triage: expand retrieval fixtures, stale-document handling, refusal cases and invalid evidence references.
+- [x] Support Triage: add cross-runbook retrieval fixtures, review-expiry enforcement, refusal fallback, incomplete/transport failure handling and invalid evidence escalation.
 - [ ] Telegram Assistant: retain database-backed retry, dead-letter, outbox, backup/restore and multi-instance tests.
 - [x] Harden Telegram webhook origin/path/secret configuration and add positive/negative boundary tests.
 - [ ] Add shared lightweight conventions for configuration, UTC timestamps, structured errors and logging without forcing shared runtime dependencies.

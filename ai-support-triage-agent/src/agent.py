@@ -5,8 +5,8 @@ import logging
 import re
 
 from src.knowledge import KnowledgeBase
-from src.provider import TriageProvider
-from src.schemas import Severity, SupportTriageResult
+from src.provider import AgentRefusal, TriageProvider
+from src.schemas import Category, Severity, SupportTriageResult
 
 logger = logging.getLogger(__name__)
 
@@ -41,6 +41,7 @@ class CaseTriageAgent:
                 "Incident report must contain between 20 and 8000 characters"
             )
 
+        stale_documents = self._knowledge_base.search_stale(report, limit=self._retrieval_limit)
         documents = self._knowledge_base.search(report, limit=self._retrieval_limit)
         context = "\n\n".join(
             (
@@ -55,10 +56,27 @@ class CaseTriageAgent:
             )
             for document in documents
         )
-        result = await self._provider.analyze(
-            incident_report=report,
-            retrieved_context=context or "No matching runbook evidence was found.",
-        )
+        try:
+            result = await self._provider.analyze(
+                incident_report=report,
+                retrieved_context=context or "No current matching runbook evidence was found.",
+            )
+        except AgentRefusal:
+            # A refusal is not a diagnosis. Return a bounded, structured fallback
+            # that makes the human-review requirement explicit.
+            result = SupportTriageResult(
+                severity=Severity.MEDIUM,
+                category=Category.UNKNOWN,
+                summary="The model refused to analyse this incident. No diagnosis was produced.",
+                root_cause_hypotheses=[],
+                read_only_checks=[],
+                customer_reply_draft=(
+                    "Automated triage could not be completed. A support engineer should review this incident."
+                ),
+                escalation_required=True,
+                confidence=0.0,
+                evidence_ids=[],
+            )
 
         allowed_ids = {document.source_id for document in documents}
         invalid_ids = set(result.evidence_ids) - allowed_ids
@@ -88,6 +106,27 @@ class CaseTriageAgent:
                 accepted_checks.append(canonical_check)
         result.read_only_checks = accepted_checks
         if removed_check_count:
+            result.escalation_required = True
+
+        if stale_documents:
+            result.summary = (
+                "Matching runbook material is stale or unreviewed and was excluded. "
+                "No current evidence-backed diagnosis was confirmed."
+            )
+            result.customer_reply_draft = (
+                "The available runbook guidance needs review before we can provide a reliable diagnosis. "
+                "A support engineer should review this incident."
+            )
+            result.escalation_required = True
+
+        if not documents:
+            if not stale_documents:
+                result.summary = (
+                    "No current matching runbook evidence was found. "
+                    "No evidence-backed diagnosis was confirmed."
+                )
+            result.root_cause_hypotheses = []
+            result.read_only_checks = []
             result.escalation_required = True
 
         if (

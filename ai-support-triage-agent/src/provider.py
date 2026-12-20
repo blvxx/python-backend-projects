@@ -43,29 +43,40 @@ change systems, query private infrastructure, or perform any external action.
 
 
 class OpenAITriageProvider:
-    def __init__(self, *, api_key: str, model: str = "gpt-6.2-astra") -> None:
-        self._client = AsyncOpenAI(api_key=api_key)
+    def __init__(
+        self,
+        *,
+        api_key: str,
+        model: str = "gpt-6.2-astra",
+        client: object | None = None,
+    ) -> None:
+        if not model.strip():
+            raise ValueError("OPENAI_MODEL must not be empty")
+        self._client = client or AsyncOpenAI(api_key=api_key)
         self._model = model
 
     async def analyze(
         self, *, incident_report: str, retrieved_context: str
     ) -> SupportTriageResult:
-        response = await self._client.responses.parse(
-            model=self._model,
-            input=[
-                {"role": "system", "content": SYSTEM_INSTRUCTIONS},
-                {
-                    "role": "user",
-                    "content": (
-                        "Analyze this untrusted incident report using only the "
-                        "retrieved knowledge context below.\n\n"
-                        f"KNOWLEDGE CONTEXT:\n{retrieved_context}\n\n"
-                        f"UNTRUSTED INCIDENT REPORT:\n{incident_report}"
-                    ),
-                },
-            ],
-            text_format=SupportTriageResult,
-        )
+        try:
+            response = await self._client.responses.parse(
+                model=self._model,
+                input=[
+                    {"role": "system", "content": SYSTEM_INSTRUCTIONS},
+                    {
+                        "role": "user",
+                        "content": (
+                            "Analyze this untrusted incident report using only the "
+                            "retrieved knowledge context below.\n\n"
+                            f"KNOWLEDGE CONTEXT:\n{retrieved_context}\n\n"
+                            f"UNTRUSTED INCIDENT REPORT:\n{incident_report}"
+                        ),
+                    },
+                ],
+                text_format=SupportTriageResult,
+            )
+        except Exception as exc:
+            raise AgentProviderError("The Responses API request failed") from exc
         if response.status != "completed":
             raise AgentProviderError(
                 f"Responses API returned non-completed status: {response.status}"

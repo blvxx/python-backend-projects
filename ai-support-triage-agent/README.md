@@ -43,6 +43,8 @@ The output includes severity, category, concise summary, hypotheses, read-only d
 
 - Structured Outputs with a Pydantic contract; refusal and non-completed responses are handled as errors.
 - Retrieved evidence IDs are allow-listed; hallucinated citations are removed and force escalation.
+- Runbooks require review metadata (`reviewed_at`, `review_interval_days`); expired, future-dated or unreviewed documents are excluded from model context and cause explicit escalation.
+- Provider refusals return a structured no-diagnosis fallback; incomplete and transport failures return a sanitised provider error.
 - The incident report is treated as untrusted input; prompt injection instructions inside it are explicitly ignored.
 - Diagnostic checks must exactly match a read-only check in the retrieved runbooks (case and whitespace are normalized). Unknown or rephrased suggestions are removed and force escalation; the word-pattern check remains defense in depth.
 - Structured results bound confidence to 0–1 and cap text/list sizes before the result is returned.
@@ -57,7 +59,7 @@ Run offline checks:
     ruff check src tests
     pytest -q
 
-The unit tests use a fake provider and require no API key. They verify retrieval grounding, invalid citation removal, escalation policy, rejection of unapproved or state-changing checks, normalization of approved checks, and structured-output limits.
+The unit tests use a fake provider and require no API key. They verify retrieval across each runbook, stale-document exclusion and review-window boundaries, invalid citation removal, escalation policy, provider refusal/incomplete/transport failure handling, rejection of unapproved or state-changing checks, normalization of approved checks, and structured-output limits.
 
 A separate live regression evaluator is available:
 

@@ -162,3 +162,66 @@ async def test_short_or_oversized_incident_is_rejected() -> None:
         pass
     else:
         raise AssertionError("Short incident report must be rejected")
+
+
+
+async def test_stale_matching_runbook_is_excluded_and_escalation_is_explicit():
+    from datetime import date
+
+    from src.knowledge import KnowledgeDocument
+
+    stale = KnowledgeDocument(
+        source_id="KB-STALE-NGINX",
+        title="Nginx 502 Bad Gateway",
+        product="Nginx upstream application service",
+        keywords=("nginx", "502", "bad gateway", "upstream", "connection refused"),
+        facts=("A 502 can occur when the upstream is unavailable.",),
+        read_only_checks=("Inspect current upstream status.",),
+        escalation_notes=("Escalate before a restart.",),
+        reviewed_at=date(2025, 1, 1),
+        review_interval_days=90,
+    )
+    kb = KnowledgeBase([stale], as_of=date(2026, 12, 20))
+    provider = FakeProvider(result(evidence_ids=["KB-STALE-NGINX"], confidence=0.95))
+
+    output = await CaseTriageAgent(kb, provider).triage(
+        "Nginx 502 Bad Gateway. The upstream connection is refused."
+    )
+
+    assert "KB-STALE-NGINX" not in provider.context
+    assert output.evidence_ids == []
+    assert output.read_only_checks == []
+    assert output.escalation_required is True
+    assert "stale" in output.summary.casefold()
+    assert "review" in output.summary.casefold()
+
+
+async def test_model_refusal_returns_safe_escalation_result():
+    from src.provider import AgentRefusal
+
+    class RefusingProvider:
+        async def analyze(self, *, incident_report, retrieved_context):
+            raise AgentRefusal("The model refused the triage request")
+
+    output = await CaseTriageAgent(knowledge_base(), RefusingProvider()).triage(
+        "Nginx 502 Bad Gateway. The upstream connection is refused."
+    )
+
+    assert output.evidence_ids == []
+    assert output.root_cause_hypotheses == []
+    assert output.read_only_checks == []
+    assert output.confidence == 0.0
+    assert output.escalation_required is True
+    assert "refused" in output.summary.casefold()
+
+
+async def test_retrieval_fixtures_cover_postgres_dns_tls_and_kubernetes_runbooks():
+    kb = knowledge_base()
+    queries = (
+        ("postgresql connection pool database timeout", "KB-POSTGRES-POOL"),
+        ("https tls certificate hostname DNS resolution", "KB-DNS-TLS"),
+        ("kubernetes pod oomkilled container restart count", "KB-K8S-RESTARTS"),
+    )
+
+    for query, source_id in queries:
+        assert source_id in {document.source_id for document in kb.search(query)}

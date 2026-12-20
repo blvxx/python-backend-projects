@@ -101,7 +101,7 @@ It checks severity/category accuracy and required evidence recall against four s
 
 ## Latest CI evidence — 20 December 2026
 
-[AI Support Triage Agent CI passed on main commit `13fceaf`](https://github.com/blvxx/python-backend-projects/actions/runs/50649998673), with 28 offline tests passing. The suite includes runbook review-expiry boundaries, stale-evidence exclusion, provider refusal fallback, incomplete-response handling and sanitised transport errors. No live OpenAI call was made.
+[AI Support Triage Agent CI passed on main commit `9ba4255`](https://github.com/blvxx/python-backend-projects/actions/runs/50654489294), with lint passing and 35 offline tests passing. The run covers retrieval and evidence validation, runbook freshness, refusal/provider failures, HTTP input validation, liveness/readiness and sanitised API errors. Tests use a fake provider; no live OpenAI call was made.
 
 ## Evidence status
 

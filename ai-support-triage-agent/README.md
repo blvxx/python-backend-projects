@@ -75,6 +75,10 @@ It checks severity/category accuracy and required evidence recall against four s
 - Evaluation coverage is small; thresholds and cases should be expanded using reviewed, de-identified incidents.
 - Live API latency, spend, rate limits, retention and privacy configuration must be validated in the target environment.
 
+## Latest CI evidence — 20 December 2026
+
+[AI Support Triage Agent CI passed on main commit `13fceaf`](https://github.com/blvxx/python-backend-projects/actions/runs/50649998673), with 28 offline tests passing. The suite includes runbook review-expiry boundaries, stale-evidence exclusion, provider refusal fallback, incomplete-response handling and sanitised transport errors. No live OpenAI call was made.
+
 ## Evidence status
 
 | Evidence | Status |

@@ -5,8 +5,8 @@
 ## P0 — predictable verification
 - [x] Add a root verification script that creates a temporary, project-specific virtual environment and runs each child's offline checks without sharing requirements.
 - [x] Maintain separate CI workflows for each child and document their independent verification commands.
-- [ ] Check all .env.example files and ensure no real secrets or IDs are present.
-- [ ] Sync root README status with each child README and latest CI evidence.
+- [x] Check all .env.example files; replace credential-shaped Telegram token sample with an unambiguously non-credential placeholder and confirm no real IDs/secrets remain.
+- [x] Sync root and child README verification status with the 20 December 2026 CI runs.
 
 ## P1 — backend reliability
 - [x] Business Assistant: verify the generated `/v1` API contract, named Bearer scheme, required date boundaries, demo-tenant schema and read-only response shape; add positive alpha/beta isolation and negative auth/planner-boundary tests.

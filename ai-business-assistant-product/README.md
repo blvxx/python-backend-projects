@@ -72,6 +72,10 @@ The demo data is synthetic. Tenant IDs are demo identifiers, not real organisati
 - [AI Business Assistant Prototype CI workflow and current run history](https://github.com/blvxx/python-backend-projects/actions/workflows/ai-business-assistant.yml). Historical run and artifact IDs from the former `python-backend-portfolio` repository are not valid evidence links for this repository.
 - The workflow compiles the FastAPI application and runs the API test suite, including positive alpha/beta tenant isolation, mismatch/invalid-scheme denial, planner-input minimisation, generated OpenAPI contract, unsupported writes, explicit revenue date filtering, invalid/unverified periods and deterministic/LLM intent-planner contracts.
 
+## Latest verification — 20 December 2026
+
+[AI Business Assistant Prototype CI passed on main commit `13fceaf`](https://github.com/blvxx/python-backend-projects/actions/runs/50649998463). The run covers the generated API contract, tenant isolation, read-only behavior, deterministic and fake-provider planner paths; it does not make a live OpenAI model-quality claim.
+
 ## Evidence and limitations
 
 - Requirements and BA artifacts: authored for this independent case study.

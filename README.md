@@ -134,6 +134,19 @@ The helper creates a temporary virtual environment per child, installs only that
 
 Each source project contains its own dependencies and setup instructions. Start with the linked README before running a service. CI links above show the checks that have actually completed successfully; a passing workflow does not imply a public production deployment.
 
+## Latest verification — 20 December 2026
+
+All four workflows below completed successfully on the current public `main` commit `13fceaf`:
+
+| Workflow | Result | Evidence |
+|---|---|---|
+| SME AI Business Assistant | Passed | [Run 50649998463](https://github.com/blvxx/python-backend-projects/actions/runs/50649998463) |
+| AI Support Triage Agent | Passed — 28 tests | [Run 50649998673](https://github.com/blvxx/python-backend-projects/actions/runs/50649998673) |
+| Telegram Business Assistant | Passed | [Run 50649998520](https://github.com/blvxx/python-backend-projects/actions/runs/50649998520) |
+| Root isolated verification | Passed — 3/3 child projects | [Run 50649998504](https://github.com/blvxx/python-backend-projects/actions/runs/50649998504) |
+
+Telegram's service-backed workflow includes PostgreSQL/Redis integration, PostgreSQL backup/restore to a disposable database, Prometheus configuration/rule validation, and Docker image build. The root command uses offline child environments; service-backed checks remain in the dedicated workflows. A green CI run does not mean any child is deployed as a public production service.
+
 ## Scope and transparency
 
 This repository contains the dedicated Backend project sources and documentation. FinTech QA Platform and API Automation are linked from the QA portfolio because those examples are presented there as quality-engineering case studies. Some targets are prototypes or synthetic environments, not production customer systems.

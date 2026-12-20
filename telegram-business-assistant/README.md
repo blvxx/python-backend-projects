@@ -143,7 +143,7 @@ Tests cover lead persistence, application policy, handler/FSM orchestration, out
 
 ## Latest CI evidence
 
-The **28 November 2026** GitHub Actions run [completed successfully](https://github.com/blvxx/python-backend-projects/actions/runs/46150294824). It passed Python linting, unit and PostgreSQL/Redis service-integration tests, a disposable PostgreSQL backup/restore verification, Prometheus scrape/alert validation and Docker image build.
+The **20 December 2026** GitHub Actions run [completed successfully](https://github.com/blvxx/python-backend-projects/actions/runs/50649998520). It passed Python linting, unit and PostgreSQL/Redis service-integration tests, expired-lease reclamation and stale-worker fencing, retry backoff/dead-letter behavior, a disposable PostgreSQL backup/restore verification, Prometheus scrape/alert validation and Docker image build.
 
 [Open the successful workflow run](https://github.com/blvxx/python-backend-projects/actions/workflows/telegram-business-assistant.yml).
 

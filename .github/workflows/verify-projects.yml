@@ -9,6 +9,9 @@ on:
       - "CONTRIBUTING.md"
       - "README.md"
       - "docs/**"
+      - "ai-business-assistant-product/**"
+      - "ai-support-triage-agent/**"
+      - "telegram-business-assistant/**"
   pull_request:
     paths:
       - "scripts/verify_projects.py"
@@ -17,6 +20,9 @@ on:
       - "CONTRIBUTING.md"
       - "README.md"
       - "docs/**"
+      - "ai-business-assistant-product/**"
+      - "ai-support-triage-agent/**"
+      - "telegram-business-assistant/**"
   workflow_dispatch:
 
 permissions:

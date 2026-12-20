@@ -41,6 +41,9 @@ The output includes severity, category, concise summary, hypotheses, read-only d
 
 ## Local HTTP API
 
+- [HTTP API contract and usage](./docs/API_CONTRACT.md)
+- [Importable Postman collection](./postman/AI-Support-Triage-Agent.postman_collection.json) — liveness, readiness, successful triage and validation cases.
+
 The same workflow can be called over HTTP by a local integration or a QA client. Start the API from this directory after installing the requirements and configuring `OPENAI_API_KEY`:
 
 ```bash
@@ -80,10 +83,10 @@ Invalid input returns HTTP 422. Missing provider configuration or provider failu
 
 Run offline checks:
 
-    ruff check src tests
+    ruff check src tests evals
     pytest -q
 
-The unit tests use a fake provider and require no API key. They verify retrieval across each runbook, stale-document exclusion and review-window boundaries, invalid citation removal, escalation policy, provider refusal/incomplete/transport failure handling, rejection of unapproved or state-changing checks, normalization of approved checks, and structured-output limits. The HTTP API tests also cover liveness/readiness, strict request validation, grounded responses and sanitised provider failures without making a live model call.
+The unit tests use a fake provider and require no API key. They verify retrieval across each runbook, stale-document exclusion and review-window boundaries, invalid citation removal, escalation policy, provider refusal/incomplete/transport failure handling, rejection of unapproved or state-changing checks, normalization of approved checks, and structured-output limits. The HTTP API tests also cover liveness/readiness, strict request validation, grounded responses and sanitised provider failures without making a live model call. OpenAPI contract tests lock down the published routes, bounded request schema, response fields and documented HTTP statuses.
 
 A separate live regression evaluator is available:
 

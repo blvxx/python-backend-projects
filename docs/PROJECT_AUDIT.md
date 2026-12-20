@@ -9,7 +9,7 @@ An aggregator of three independent backend/AI projects: an SME business assistan
 - The projects demonstrate different backend problem classes instead of one oversized monolith.
 - Business assistant keeps deterministic routing as the default and limits the optional LLM planner to structured intent extraction. Its generated OpenAPI contract now matches the documented Bearer scheme and versioned endpoint; alpha/beta data isolation and planner-input minimisation have negative/positive tests.
 - Support triage validates cited evidence, excludes unreviewed/expired runbooks, returns a structured refusal fallback and requires human approval for external/operational actions.
-- Telegram assistant includes PostgreSQL/Redis, replay-safe message identity and transactional outbox design.
+- Telegram assistant includes PostgreSQL/Redis, replay-safe message identity and transactional outbox design. PostgreSQL CI now verifies expired-lease reclamation, stale-worker fencing, retry backoff and dead-letter state in addition to concurrent replay and SKIP LOCKED distribution.
 - Deployment and live-provider limitations are explicitly disclosed.
 
 ## Gaps and risks

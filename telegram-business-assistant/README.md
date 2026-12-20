@@ -139,7 +139,7 @@ With REDIS_URL configured, unfinished FSM conversations survive a bot process re
 
        pytest -q
 
-Tests cover lead persistence, application policy, handler/FSM orchestration, outbox transaction atomicity, lease fencing, retries/dead-letter behaviour, migrations, idempotent replay and request-ID validation/propagation. CI additionally runs service-backed integration tests against PostgreSQL and Redis: concurrent replay, SKIP LOCKED work distribution, shared FSM persistence after reconnect and cross-instance per-user event isolation. CI exercises a PostgreSQL dump/restore to a disposable database. No live Telegram token is required for these tests.
+Tests cover lead persistence, application policy, handler/FSM orchestration, outbox transaction atomicity, lease fencing, retries/dead-letter behaviour, migrations, idempotent replay and request-ID validation/propagation. CI additionally runs service-backed integration tests against PostgreSQL and Redis: concurrent replay, SKIP LOCKED work distribution, expired-lease reclamation and stale-worker fencing, retry backoff/dead-letter after the attempt limit, shared FSM persistence after reconnect and cross-instance per-user event isolation. CI exercises a PostgreSQL dump/restore to a disposable database. No live Telegram token is required for these tests.
 
 ## Latest CI evidence
 

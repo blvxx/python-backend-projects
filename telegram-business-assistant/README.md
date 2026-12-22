@@ -191,3 +191,14 @@ The PostgreSQL backup/restore scripts are exercised by CI on a disposable databa
 ## Production improvements
 
 Before collecting real customer data, deploy the PostgreSQL/Redis profile on a host with persistent managed services, verify a full host-level restore, configure off-host scheduled backups and alert delivery, define a privacy notice and retention policy, and test failure/recovery under the expected traffic. The currently hosted demo has not yet been upgraded to this topology.
+
+## Optional NovaSkill task add-on: Telegram email capture
+
+This repository includes a separate, lightweight polling entrypoint that accepts a standalone email message and appends it to a Google Sheets tab named `Задача 2` through a Google Apps Script Web App. The existing Business Assistant entrypoint and lead workflow remain unchanged.
+
+- Entry point: `python -m src.email_capture_bot`
+- Adapter: `src/infrastructure/google_sheets.py`
+- Apps Script: `integrations/google-sheets/Code.gs`
+- Setup and privacy guide: `docs/google-sheets-email-capture.md`
+
+Configure `GOOGLE_APPS_SCRIPT_URL` and `GOOGLE_APPS_SCRIPT_SECRET` in a private `.env` file. No live token, deployment URL, sheet ID or secret is committed. This task-specific add-on has not been publicly hosted; it requires the operator's BotFather token, Google Sheet and Apps Script deployment.

@@ -1,6 +1,5 @@
 """Append validated Telegram email submissions to a Google Apps Script endpoint."""
 
-import asyncio
 from typing import Any
 
 import aiohttp
@@ -45,7 +44,7 @@ class GoogleSheetsWriter:
                 ) as response:
                     response.raise_for_status()
                     result = await response.json(content_type=None)
-        except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as exc:
+        except (aiohttp.ClientError, TimeoutError, ValueError) as exc:
             raise GoogleSheetsDeliveryError("Google Sheets delivery failed") from exc
 
         if not isinstance(result, dict) or result.get("ok") is not True:

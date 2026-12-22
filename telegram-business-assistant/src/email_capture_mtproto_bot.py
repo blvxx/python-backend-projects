@@ -4,9 +4,9 @@ import asyncio
 import logging
 import os
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Mapping
 
 from telethon import TelegramClient, connection, events
 

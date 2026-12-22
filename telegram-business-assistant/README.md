@@ -194,11 +194,12 @@ Before collecting real customer data, deploy the PostgreSQL/Redis profile on a h
 
 ## Optional NovaSkill task add-on: Telegram email capture
 
-This repository includes a separate, lightweight polling entrypoint that accepts a standalone email message and appends it to a Google Sheets tab named `Задача 2` through a Google Apps Script Web App. The existing Business Assistant entrypoint and lead workflow remain unchanged.
+This repository includes a separate, lightweight polling email collector that appends standalone email messages to the Google Sheets tab `Задача 2` through a Google Apps Script Web App. The existing Business Assistant entrypoint and lead workflow remain unchanged.
 
-- Entry point: `python -m src.email_capture_bot`
-- Adapter: `src/infrastructure/google_sheets.py`
+- Bot API entrypoint (aiogram): `python -m src.email_capture_bot`
+- MTProto proxy entrypoint (Telethon): `python -m src.email_capture_mtproto_bot`
+- Google Sheets adapter: `src/infrastructure/google_sheets.py`
 - Apps Script: `integrations/google-sheets/Code.gs`
 - Setup and privacy guide: `docs/google-sheets-email-capture.md`
 
-Configure `GOOGLE_APPS_SCRIPT_URL` and `GOOGLE_APPS_SCRIPT_SECRET` in a private `.env` file. No live token, deployment URL, sheet ID or secret is committed. This task-specific add-on has not been publicly hosted; it requires the operator's BotFather token, Google Sheet and Apps Script deployment.
+Configure `GOOGLE_APPS_SCRIPT_URL` and `GOOGLE_APPS_SCRIPT_SECRET` in a private `.env` file. For MTProto, also set `TELEGRAM_API_ID`, `TELEGRAM_API_HASH`, `MTPROXY_HOST`, `MTPROXY_PORT` and `MTPROXY_SECRET`. No live token, deployment URL, sheet ID, API credential or proxy secret is committed. This task-specific add-on has not been publicly hosted; it requires the operator's BotFather token, Google Sheet, Apps Script deployment and (for MTProto mode) Telegram app credentials and proxy details.

@@ -96,7 +96,7 @@ async def main() -> None:
     )
 
     @client.on(events.NewMessage(incoming=True))
-    async def handle_incoming(event: events.NewMessage.Event) -> None:
+    async def handle_incoming(event) -> None:
         if not event.is_private:
             return
 

@@ -63,7 +63,7 @@ def build_sheets_writer() -> GoogleSheetsWriter:
 
 async def start(message: Message) -> None:
     await message.answer(
-        "<b>NovaSkill · Email collector</b>\n\n"
+        "NovaSkill · Email collector\n\n"
         "Отправьте email отдельным сообщением — я добавлю его на лист «Задача 2».\n"
         "Не отправляйте пароли, коды подтверждения или платёжные данные."
     )

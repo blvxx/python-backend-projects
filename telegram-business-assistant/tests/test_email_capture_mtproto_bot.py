@@ -1,6 +1,6 @@
 import pytest
 
-from src.email_capture_mtproto_bot import MTProxyConfig, load_mtproxy_config
+from src.email_capture_mtproto_bot import load_mtproxy_config, MTProxyConfig
 
 
 VALID_ENV = {

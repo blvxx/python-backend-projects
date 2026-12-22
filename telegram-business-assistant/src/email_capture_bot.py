@@ -107,7 +107,11 @@ async def main() -> None:
     bot = Bot(token=settings.bot_token)
     dispatcher = Dispatcher()
     dispatcher.message.register(start, CommandStart())
-    dispatcher.message.register(collect_email, F.text, writer=writer)
+
+    async def handle_email(message: Message) -> None:
+        await collect_email(message, writer)
+
+    dispatcher.message.register(handle_email, F.text)
     try:
         await dispatcher.start_polling(
             bot,

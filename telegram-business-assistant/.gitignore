@@ -8,3 +8,5 @@ venv/
 *.db
 .coverage
 htmlcov/
+*.session
+*.session-journal
